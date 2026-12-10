@@ -33,45 +33,6 @@
     });
   });
 
-  var dialog = document.getElementById("age");
-  if (dialog) {
-    var confirmed = false;
-    try { confirmed = localStorage.getItem("farol-18") === "1"; } catch (e) { confirmed = false; }
-
-    function lockAge() {
-      document.body.classList.add("age-locked");
-      if (!dialog.open) {
-        if (typeof dialog.show === "function") dialog.show();
-        else dialog.setAttribute("open", "");
-      }
-    }
-
-    function unlockAge() {
-      document.body.classList.remove("age-locked");
-      if (dialog.open && typeof dialog.close === "function") dialog.close();
-      else dialog.removeAttribute("open");
-    }
-
-    dialog.addEventListener("cancel", function (event) {
-      event.preventDefault();
-    });
-    dialog.addEventListener("close", function () {
-      var still = false;
-      try { still = localStorage.getItem("farol-18") === "1"; } catch (e) { still = false; }
-      if (!still) lockAge();
-    });
-
-    if (!confirmed) lockAge();
-
-    var yes = document.getElementById("age-yes");
-    if (yes) {
-      yes.addEventListener("click", function () {
-        try { localStorage.setItem("farol-18", "1"); } catch (e) {}
-        unlockAge();
-      });
-    }
-  }
-
   var form = document.getElementById("contact-form");
   if (form) {
     var sent = document.getElementById("contact-sent");

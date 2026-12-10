@@ -163,24 +163,13 @@ function layout({ path, title, description, navKey, body, jsonLd }) {
             <li><a href="${href(path, "termos.html")}">Termos</a></li>
             <li><a href="${href(path, "privacidade.html")}">Privacidade</a></li>
             <li><a href="${SRIJ}">Registo oficial do SRIJ</a></li>
-            <li><a href="${href(path, "entidades.html")}">As 19 entidades da consulta</a></li>
+            <li><a href="${href(path, "entidades.html")}">As 15 entidades deste guia</a></li>
           </ul>
         </div>
       </div>
       <p class="colophon">Editor: ${esc(publisher.tradeName)} · ${esc(publisher.domain)} · <a href="mailto:${esc(publisher.email)}">${esc(publisher.email)}</a>. Consulta à ficha pública do SRIJ em ${consultedLabel}. Os quadrados coloridos são monogramas desenhados pelo Farol Azul, não os logótipos das marcas. Confirma licenças e ofertas no dia em que jogas.</p>
     </div>
   </footer>
-  <dialog id="age" aria-labelledby="age-title">
-    <div class="age-card">
-      <p class="kicker">Acesso de adulto</p>
-      <h2 id="age-title">Tens 18 anos ou mais?</h2>
-      <p>Este site compara casinos e apostas com licença portuguesa. Fala de jogo a dinheiro real. Não é um jogo social nem uma demonstração sem dinheiro.</p>
-      <div class="age-actions">
-        <button class="btn primary" id="age-yes" type="button">Sim, tenho 18 ou mais</button>
-        <a class="btn ghost" href="${SNS}">Não tenho</a>
-      </div>
-    </div>
-  </dialog>
   <script src="${asset(path, "js/site.js")}" defer></script>
 </body>
 </html>`;
@@ -251,7 +240,7 @@ function home() {
         <p class="deck">Desliza os azulejos. Cada um abre uma ficha. Nesta edição só entra quem o SRIJ lista. Não há bónus inventados nem salas de fora de Portugal.</p>
       </div>
       <div>
-        <p class="rail-label"><strong>Dez fichas longas</strong><span>Desliza para o lado</span></p>
+        <p class="rail-label"><strong>Sete fichas longas</strong><span>Desliza para o lado</span></p>
         <div class="rail-bleed"><div class="rail" aria-label="Marcas em destaque">${rail}</div></div>
       </div>
     </div>
@@ -283,7 +272,7 @@ function home() {
         <p>O jogo tem vantagem da casa. Se deixou de ser lazer, a Linha 1414 funciona em dias úteis, das 10h às 18h.</p>
       </article>
     </div>
-    <p><a class="btn ghost" href="entidades.html">Ver as 19 entidades da consulta</a></p>
+    <p><a class="btn ghost" href="entidades.html">Ver as 15 entidades deste guia</a></p>
   </section>`;
 
   const jsonLd = {
@@ -367,8 +356,8 @@ function entidades() {
   const body = `<article class="wrap prose">
     ${crumbs("entidades.html", [["index.html", "Início"], ["entidades.html", "Lista SRIJ"]])}
     <p class="kicker">Registo público</p>
-    <h1>As 19 entidades da consulta.</h1>
-    <p class="lede">A 2 de dezembro de 2026, a página de entidades licenciadas do SRIJ mostrava 19 marcas. Dez têm ficha longa neste guia. As outras nove ficam aqui, com o que a ficha diz, incluindo suspensões. A Moosh não leva ligação.</p>
+    <h1>As 15 entidades deste guia.</h1>
+    <p class="lede">A 2 de dezembro de 2026, a página de entidades licenciadas do SRIJ mostrava 19 marcas. Este guia lista 15: quatro ficaram de fora porque os seus sítios recusam visitas feitas a partir de fora de Portugal e a ligação não abria para todos os leitores. Sete têm ficha longa. As outras oito ficam aqui, com o que a ficha diz, incluindo suspensões. A Moosh não leva ligação.</p>
     <p>Esta lista não é uma classificação. Segue a ordem alfabética da nossa edição, não a ordem do regulador e não um ranking de qualidade. Confirma sempre a fonte antes de te registares.</p>
     <p><a class="btn ghost" href="${SRIJ}">Abrir a página oficial do SRIJ</a></p>
   </article>
@@ -376,7 +365,7 @@ function entidades() {
   return layout({
     path: "entidades.html",
     title: "Entidades com licença SRIJ: a lista da consulta",
-    description: "As 19 marcas da ficha pública do SRIJ em dezembro de 2026, com licenças, suspensões e ligações só para domínios oficiais .pt. 18+.",
+    description: "15 das 19 marcas da ficha pública do SRIJ em dezembro de 2026, com licenças, suspensões e ligações só para domínios oficiais .pt. 18+.",
     navKey: "entidades",
     body
   });
@@ -400,7 +389,7 @@ function metodo() {
     <h2>Como se ordena</h2>
     <p>A ordem é alfabética. Serve para encontrar a marca no telemóvel, não para sugerir que a primeira é a melhor. Se uma posição passar a ser paga, o cartão dirá «destaque comercial» e deixará de se misturar com esta ordem.</p>
     <h2>O que a ficha longa acrescenta</h2>
-    <p>Nas dez fichas longas há uma leitura própria: onde a lista é curta, onde há duas licenças, onde o título da licença e a lista «Pode explorar» não repetem as mesmas modalidades. Esse último caso, na Bwin, fica escrito nos dois sentidos. Não escolhemos a frase que rende mais cliques.</p>
+    <p>Nas sete fichas longas há uma leitura própria: onde a lista é curta, onde há duas licenças, onde uma licença de bingo é autónoma. Não escolhemos a frase que rende mais cliques.</p>
     <h2>Atualização</h2>
     <p>Licenças suspendem-se, domínios mudam, averbamentos entram. A data está em cada página. Se a fonte e esta edição divergirem, manda a fonte. Antes de uma campanha publicitária, a lista deve ser revista contra o registo.</p>
     <h2>Quem escreve</h2>
@@ -474,7 +463,7 @@ function ajuda() {
     <p>A lista vem do espírito do <a href="${GUIA}">guia de jogo responsável do SRIJ</a>. Não é um diagnóstico. Se vários pontos te descrevem, liga para o 1414 ou fala com um clínico. O SNS 24 explica a perturbação de jogo numa página própria.</p>
     <h2>Ferramentas no operador e no regulador</h2>
     <p>As salas licenciadas têm de disponibilizar limites de depósito, de tempo e formas de autoexclusão. Podes pedir a autoexclusão no site do operador onde jogas ou através da plataforma de autoexclusão do SRIJ. Faz isso antes de «mais uma sessão para recuperar».</p>
-    <p>Menores não jogam. Se estás a ler isto com menos de 18 anos, sai. O botão «Não tenho» da entrada leva a informação de saúde, não a uma sala.</p>
+    <p>Menores não jogam. Se estás a ler isto com menos de 18 anos, sai.</p>
     <p><a href="${SNS}">Página do SNS 24 sobre perturbação de jogo</a><br>
     <a href="${ICAD}">ICAD</a><br>
     <a href="${JA}">Jogadores Anónimos Portugal</a></p>
@@ -563,8 +552,8 @@ function privacidade() {
     <h1>Privacidade.</h1>
     <p>O responsável pelo tratamento é ${editorName()}. Não é um operador de jogo. Podes exercer os teus direitos por <a href="mailto:${esc(publisher.email)}">${esc(publisher.email)}</a> ou pela página de contacto.</p>
     ${publisherFacts()}
-    <h2>Confirmação de idade</h2>
-    <p>A resposta «tenho 18 anos ou mais» fica apenas no teu navegador, em <code>localStorage</code>, na chave <code>farol-18</code>. Não é enviada para um servidor nosso. A base é o interesse legítimo em não tratar o acesso a conteúdo de jogo como se fosse para um menor, e a memória local serve só para não repetir a pergunta. Podes apagá-la limpando os dados do sítio. O texto das páginas está no HTML para toda a gente: a pergunta não cria uma segunda versão do conteúdo.</p>
+    <h2>Armazenamento no navegador</h2>
+    <p>O sítio não grava cookies nem dados no teu navegador. Não há pergunta de idade guardada: o aviso 18+ está no topo de todas as páginas e o texto é o mesmo para toda a gente.</p>
     <h2>Formulário de contacto</h2>
     <p>O formulário abre o teu programa de email com o nome, o endereço e a mensagem, dirigidos a ${esc(publisher.email)}. A mensagem só sai quando a envias nesse programa. Não passa por um servidor deste sítio. A finalidade é responder ao pedido. A base é o teu pedido, o artigo 6.º, n.º 1, alínea b), do RGPD, ou, quando não haja um pedido contratual, o interesse legítimo em responder, alínea f). O que chegar à caixa fica só para responder e para registo do pedido, e é apagado o mais tardar 12 meses depois da última mensagem dessa troca, salvo se a lei obrigar a conservar por mais tempo.</p>
     <h2>O que não está instalado</h2>
